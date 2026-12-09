@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#173f35" />
+  <title>Control de Gastos Familiar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#173f35;--green2:#245b4b;--mint:#e7f1eb;--cream:#f7f8f5;--ink:#17231e;--muted:#718078;--line:#e4eae5;--white:#fff;--red:#b93838;--amber:#a96812;--shadow:0 12px 32px rgba(28,54,43,.08)}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.app-shell{max-width:1080px;margin:0 auto;padding:22px 18px 60px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:800}.brand h1{font:800 18px 'Manrope',sans-serif;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.user-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}.user-pill{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}.btn{border:0;border-radius:11px;padding:10px 14px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.15s}.btn-primary{background:var(--green);color:#fff}.btn-primary:hover{background:var(--green2)}.btn-light{background:#fff;color:var(--green);border:1px solid var(--line)}.btn-danger{background:#fff1f1;color:var(--red);border:1px solid #f2d0d0}.btn-small{padding:7px 10px;font-size:12px;border-radius:9px}.btn:disabled{opacity:.5;cursor:not-allowed}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:22px}.login-card{width:min(440px,100%);padding:30px}.login-card .brand{margin-bottom:25px}.eyebrow{color:var(--green2);text-transform:uppercase;letter-spacing:.11em;font-size:10px;font-weight:800}.login-card h2{font:800 25px 'Manrope',sans-serif;margin:7px 0}.subtle{color:var(--muted);font-size:13px;line-height:1.55}.field{display:flex;flex-direction:column;gap:7px;margin:15px 0}.field label{font-size:12px;font-weight:700;color:#46544c}.field input,.field textarea,.field select,.toolbar input,.toolbar select{border:1px solid #dbe4dd;background:#fff;border-radius:10px;padding:11px 12px;outline:none;width:100%;color:var(--ink)}.field input:focus,.field textarea:focus,.field select:focus,.toolbar input:focus{border-color:#6d9a85;box-shadow:0 0 0 3px rgba(109,154,133,.13)}.field textarea{min-height:76px;resize:vertical}.field-hint{font-size:11px;color:var(--muted);line-height:1.45}.login-card .btn{width:100%;margin-top:8px;padding:12px}.notice{border-radius:11px;padding:11px 13px;font-size:12px;line-height:1.5;background:#f4f7f4;border:1px solid var(--line);color:#59675f}.notice.warning{background:#fff8ec;border-color:#f0dfbc;color:#8a5b13}.notice.error{background:#fff1f1;border-color:#f1cccc;color:#a12e2e}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:8px 0 19px}.page-head h2{font:800 25px 'Manrope',sans-serif;margin:5px 0}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.toolbar label{font-size:11px;color:var(--muted);font-weight:700}.toolbar input{width:auto;min-width:145px;padding:9px 11px}.tabs{display:flex;gap:7px;margin:0 0 16px}.tab{background:#edf1ed;color:#647169;border:0;border-radius:999px;padding:9px 14px;font-weight:700;font-size:12px}.tab.active{background:var(--green);color:#fff}.segment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.segment-card{padding:19px;text-align:left;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(28,54,43,.035);width:100%;color:var(--ink);transition:.15s}.segment-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#c9d8ce}.segment-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.segment-icon{width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:18px}.segment-card h3{font:800 16px 'Manrope',sans-serif;margin:12px 0 3px}.segment-total{font:800 23px 'Manrope',sans-serif;margin-top:18px}.segment-meta{display:flex;justify-content:space-between;gap:8px;margin-top:5px;color:var(--muted);font-size:11px}.progress{height:7px;background:#edf1ed;border-radius:999px;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;background:#6b9b80;border-radius:inherit}.badge{font-size:10px;font-weight:800;padding:5px 8px;border-radius:999px;background:#edf5ef;color:#35634a}.badge.warn{background:#fff2de;color:#95600f}.empty{padding:34px 18px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed #ccd8cf;border-radius:16px;background:rgba(255,255,255,.6)}.history-year{margin:12px 0}.history-year-title{font:800 13px 'Manrope',sans-serif;color:var(--green);margin-bottom:8px}.history-months{display:flex;flex-wrap:wrap;gap:7px}.history-month{border:1px solid var(--line);background:#f7f9f6;color:#506057;border-radius:999px;padding:8px 11px;font-size:11px;font-weight:700}.history-month.selected{background:var(--green);border-color:var(--green);color:#fff}.detail-panel{padding:20px}.back-link{background:none;border:0;color:var(--green2);font-weight:800;padding:0;font-size:12px;margin-bottom:13px}.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.detail-head h2{font:800 23px 'Manrope',sans-serif;margin:3px 0}.detail-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:#f7f9f6;border:1px solid var(--line);border-radius:13px;padding:14px}.stat small{display:block;color:var(--muted);font-size:11px;font-weight:700}.stat strong{display:block;font:800 19px 'Manrope',sans-serif;margin-top:5px}.stat .negative{color:var(--red)}.detail-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:19px 0 12px}.detail-toolbar h3{font:800 15px 'Manrope',sans-serif;margin:0}.expense-list{display:flex;flex-direction:column;gap:9px}.expense{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#fff}.expense h4{font-size:14px;margin:0 0 4px}.expense p{font-size:11px;color:var(--muted);margin:0;line-height:1.5;white-space:pre-wrap}.expense-amount{font:800 15px 'Manrope',sans-serif;white-space:nowrap}.expense-side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.expense-controls{display:flex;gap:6px}.separator{border:0;border-top:1px solid var(--line);margin:20px 0}.section-label{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}.admin-box{margin-top:18px;padding:16px;background:#f7faf7;border:1px solid var(--line);border-radius:14px}.admin-box h3{font:800 14px 'Manrope',sans-serif;margin:0 0 7px}.modal-backdrop{position:fixed;inset:0;background:rgba(12,25,19,.48);display:grid;place-items:center;padding:16px;z-index:20}.modal{background:#fff;width:min(500px,100%);max-height:90vh;overflow:auto;border-radius:18px;padding:22px;box-shadow:0 22px 80px rgba(0,0,0,.2)}.modal h3{font:800 19px 'Manrope',sans-serif;margin:0 0 6px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.check-line{display:flex;align-items:center;gap:8px;background:#f7f9f6;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;font-weight:600}.check-line input{accent-color:var(--green)}.footer-note{text-align:center;color:#91a097;font-size:10px;margin-top:24px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#193f35;color:#fff;padding:11px 16px;border-radius:999px;font-size:12px;font-weight:700;z-index:40;box-shadow:var(--shadow);max-width:calc(100vw - 30px);text-align:center}.spinner{width:19px;height:19px;border:2px solid #dce6df;border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite;margin:auto}@keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:650px){.app-shell{padding:15px 13px 42px}.topbar{align-items:flex-start}.brand h1{font-size:15px}.brand-mark{width:38px;height:38px}.user-actions{gap:6px}.user-pill{font-size:11px;padding:7px 9px}.user-actions .btn{font-size:11px;padding:8px 9px}.page-head{align-items:flex-start;flex-direction:column}.page-head h2{font-size:22px}.segment-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.detail-head{flex-direction:column}.detail-actions{justify-content:flex-start}.expense{padding:11px}.expense-amount{font-size:14px}.login-card{padding:23px}.toolbar{width:100%}.toolbar input{flex:1}.checks{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <main id="loginScreen" class="login-wrap">
+    <section class="panel login-card">
+      <div class="brand"><div class="brand-mark">$</div><div><h1>Control de Gastos Familiar</h1><p>Un solo registro, compartido y ordenado</p></div></div>
+      <div class="eyebrow">Bienvenido</div>
+      <h2>Iniciar sesión</h2>
+      <p class="subtle">Ingresa con la cuenta que te asignaron para consultar y registrar los gastos familiares.</p>
+      <form id="loginForm">
+        <div class="field"><label for="loginEmail">Correo de acceso</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="usuario@..." /></div>
+        <div class="field"><label for="loginPassword">Contraseña</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Tu contraseña" /></div>
+        <div id="loginError" class="notice error hidden"></div>
+        <button class="btn btn-primary" type="submit" id="loginButton">Entrar</button>
+      </form>
+      <p class="field-hint" style="margin-top:15px">Las cuentas utilizan correos de acceso que no reciben mensajes. Si olvidas tu contraseña, tendrás que solicitar ayuda al administrador mediante el procedimiento de recuperación que configuremos.</p>
+    </section>
+  </main>
+
+  <div id="appScreen" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">$</div><div><h1>Control de Gastos Familiar</h1><p id="welcomeText">Gastos compartidos</p></div></div>
+      <div class="user-actions"><span id="userPill" class="user-pill"></span><button id="changePasswordBtn" class="btn btn-light btn-small">Cambiar clave</button><button id="logoutBtn" class="btn btn-light btn-small">Salir</button></div>
+    </header>
+
+    <section id="homeView">
+      <div class="page-head">
+        <div><div class="eyebrow">Tus segmentos</div><h2 id="homeTitle">Mis gastos</h2><p class="subtle" style="margin:0">Entra a un segmento para registrar gastos o consultar su historial.</p></div>
+        <div class="toolbar"><label for="homeMonth">Mes consultado</label><input id="homeMonth" type="month" /></div>
+      </div>
+      <div class="tabs"><button class="tab active" data-view="active">Activos</button><button class="tab" data-view="archived">Archivados</button></div>
+      <div id="segmentGrid" class="segment-grid"><div class="empty">Cargando segmentos...</div></div>
+      <div id="homeSummary" class="panel" style="display:none;margin-top:16px;padding:15px 18px"><div class="section-label">Resumen de los segmentos visibles</div><div style="display:flex;gap:24px;flex-wrap:wrap"><div><small class="subtle">Total del mes</small><div id="homeSummaryTotal" style="font:800 19px Manrope,sans-serif">Bs 0,00</div></div><div><small class="subtle">Gastos registrados</small><div id="homeSummaryCount" style="font:800 19px Manrope,sans-serif">0</div></div></div></div>
+      <div id="adminHomeActions" class="admin-box hidden"><h3>Administración</h3><p class="subtle">Puedes crear segmentos y elegir quién tendrá acceso a cada uno.</p><button id="createSegmentBtn" class="btn btn-primary">＋ Crear segmento</button></div>
+    </section>
+
+    <section id="detailView" class="hidden">
+      <button id="backHomeBtn" class="back-link">← VOLVER A SEGMENTOS</button>
+      <div class="panel detail-panel">
+        <div class="detail-head"><div><div class="eyebrow" id="detailEyebrow">Segmento</div><h2 id="detailName"></h2><p id="detailAccess" class="subtle" style="margin:4px 0 0"></p></div><div id="detailAdminActions" class="detail-actions hidden"><button id="editSegmentBtn" class="btn btn-light btn-small">Editar segmento</button><button id="archiveSegmentBtn" class="btn btn-danger btn-small">Archivar</button></div></div>
+        <div class="toolbar" style="margin-top:18px"><label for="detailMonth">Historial del mes</label><input id="detailMonth" type="month" /></div>
+        <div class="stats"><div class="stat"><small>Total gastado</small><strong id="spentTotal">Bs 0,00</strong></div><div class="stat"><small>Presupuesto del mes</small><strong id="budgetTotal">Sin presupuesto</strong></div><div class="stat"><small>Saldo disponible</small><strong id="balanceTotal">—</strong></div></div>
+        <div id="budgetWarning" class="notice warning hidden"></div>
+        <div id="archivedNotice" class="notice hidden" style="margin-top:12px">Este segmento está archivado. Puedes consultar su historial, pero no registrar nuevos gastos.</div>
+        <div class="detail-toolbar"><h3>Gastos de este mes</h3><div class="detail-actions"><button id="exportExcelBtn" class="btn btn-light btn-small">Descargar Excel</button><button id="exportPdfBtn" class="btn btn-light btn-small">Descargar PDF</button><button id="addExpenseBtn" class="btn btn-primary btn-small">＋ Anotar gasto</button></div></div>
+        <div id="expenseList" class="expense-list"><div class="empty">Cargando gastos...</div></div>
+        <hr class="separator" />
+        <div class="detail-toolbar"><h3>Historial por año y mes</h3><span class="subtle">Cada segmento conserva su propio historial.</span></div>
+        <div id="monthHistory" class="empty">Cargando historial…</div>
+        <div id="detailAdminBox" class="admin-box hidden"><h3>Presupuesto</h3><p id="budgetChangeText" class="subtle">Puedes programar un nuevo presupuesto para que comience el mes siguiente.</p><button id="changeBudgetBtn" class="btn btn-light btn-small">Cambiar presupuesto desde el próximo mes</button></div>
+      </div>
+    </section>
+    <p class="footer-note">Control de Gastos Familiar · Los datos se guardan en Firebase</p>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden"><div id="modalContent" class="modal"></div></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script>
+    // Configuración del proyecto Firebase proporcionada al crear la app web.
+    const firebaseConfig = {
+      apiKey: "AIzaSyCuMIRIbW2HD_l9vnXYRNRBE2KUJ_rQrQQ",
+      authDomain: "control-de-gastos-famili-ede1f.firebaseapp.com",
+      projectId: "control-de-gastos-famili-ede1f",
+      storageBucket: "control-de-gastos-famili-ede1f.firebasestorage.app",
+      messagingSenderId: "679927393603",
+      appId: "1:679927393603:web:321547f3f68b6b31ac53f6",
+      measurementId: "G-JJW6TR1K5M"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(err => console.error("No se pudo establecer la sesión persistente:", err));
+
+    const USERS = {
+      "B7uz70wcN0UV5P390T1UE1NZ1Kw2": { name: "Wilmer", role: "admin", email: "wilmer.controlgastos@example.com" },
+      "9zB2XIEYdMawUMuVu7UMSnwG2IG3": { name: "Zaida", role: "user", email: "zaida.controlgastos@example.com" },
+      "bH04q3bU77VFjp7mxDGRBGVsgJr2": { name: "Grover", role: "user", email: "grover.controlgastos@example.com" }
+    };
+    const ADMIN_UID = "B7uz70wcN0UV5P390T1UE1NZ1Kw2";
+    const GROVER_UID = "bH04q3bU77VFjp7mxDGRBGVsgJr2";
+    const $ = id => document.getElementById(id);
+    let currentUser = null;
+    let currentProfile = null;
+    let segments = [];
+    let currentView = "active";
+    let selectedMonth = localMonthKey(new Date());
+    let currentSegment = null;
+    let currentExpenses = [];
+    let currentBudget = null;
+    let currentBudgetDocs = [];
+    let editingExpenseId = null;
+    let editingSegmentId = null;
+    let toastTimer = null;
+
+    function localMonthKey(date) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}`; }
+    function nextMonthKey(key) { const [y,m] = key.split("-").map(Number); const d = new Date(y,m,1); return localMonthKey(d); }
+    function parseDateInput(value) { const [y,m,d] = value.split("-").map(Number); return new Date(y,m-1,d,12,0,0,0); }
+    function dateInputValue(date) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`; }
+    function monthName(key) { if (!key) return ""; const [y,m] = key.split("-").map(Number); return new Intl.DateTimeFormat("es-BO",{month:"long",year:"numeric"}).format(new Date(y,m-1,1)); }
+    function money(value) { return new Intl.NumberFormat("es-BO",{style:"currency",currency:"BOB",minimumFractionDigits:2}).format(Number(value)||0).replace("BOB","Bs"); }
+    function safe(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+    function showToast(message) { const t=$("toast"); t.textContent=message; t.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.add("hidden"),3200); }
+    function showLoginError(message) { $("loginError").textContent=message; $("loginError").classList.remove("hidden"); }
+    function hideLoginError() { $("loginError").classList.add("hidden"); }
+    function isAdmin() { return currentUser && currentUser.uid === ADMIN_UID; }
+    function segmentRef(id) { return db.collection("segments").doc(id); }
+    function expenseRef(id) { return segmentRef(currentSegment.id).collection("expenses").doc(id); }
+    function dateFromFirestore(value) { return value && typeof value.toDate === "function" ? value.toDate() : new Date(value); }
+    function formatDate(value) { const d=dateFromFirestore(value); return new Intl.DateTimeFormat("es-BO",{day:"2-digit",month:"short",year:"numeric"}).format(d); }
+
+    $("loginForm").addEventListener("submit", async event => {
+      event.preventDefault(); hideLoginError();
+      const btn=$("loginButton"); btn.disabled=true; btn.textContent="Ingresando…";
+      try { await auth.signInWithEmailAndPassword($("loginEmail").value.trim(),$("loginPassword").value); }
+      catch(error) { showLoginError(authErrorMessage(error)); }
+      finally { btn.disabled=false; btn.textContent="Entrar"; }
+    });
+    $("logoutBtn").addEventListener("click",()=>auth.signOut());
+    $("changePasswordBtn").addEventListener("click",openChangePasswordModal);
+    $("homeMonth").value=selectedMonth;
+    $("detailMonth").value=selectedMonth;
+    $("homeMonth").addEventListener("change",async e=>{ selectedMonth=e.target.value||localMonthKey(new Date()); if(currentSegment) await openSegment(currentSegment.id); else await renderSegments(); });
+    $("detailMonth").addEventListener("change",async e=>{ selectedMonth=e.target.value||localMonthKey(new Date()); $("homeMonth").value=selectedMonth; await loadSegmentDetail(); });
+    document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{currentView=button.dataset.view;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===button));renderSegments();}));
+    $("createSegmentBtn").addEventListener("click",()=>openSegmentModal());
+    $("backHomeBtn").addEventListener("click",()=>{currentSegment=null;$("detailView").classList.add("hidden");$("homeView").classList.remove("hidden");renderSegments();});
+    $("addExpenseBtn").addEventListener("click",()=>openExpenseModal());
+    $("editSegmentBtn").addEventListener("click",()=>openSegmentModal(currentSegment));
+    $("archiveSegmentBtn").addEventListener("click",toggleArchiveSegment);
+    $("changeBudgetBtn").addEventListener("click",changeBudget);
+    $("exportExcelBtn").addEventListener("click",exportExcel);
+    $("exportPdfBtn").addEventListener("click",exportPdf);
+
+    auth.onAuthStateChanged(async user=>{
+      currentUser=user;
+      if(!user){ currentProfile=null; currentSegment=null; $("appScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");return; }
+      currentProfile=USERS[user.uid];
+      if(!currentProfile){ await auth.signOut(); showLoginError("Esta cuenta no está registrada como usuario autorizado de la página."); return; }
+      $("loginScreen").classList.add("hidden"); $("appScreen").classList.remove("hidden");
+      $("userPill").textContent=currentProfile.name+(isAdmin()?" · Administrador":"");
+      $("welcomeText").textContent=`Hola, ${currentProfile.name}`;
+      $("adminHomeActions").classList.toggle("hidden",!isAdmin());
+      $("detailAdminBox").classList.toggle("hidden",!isAdmin());
+      $("detailAdminActions").classList.toggle("hidden",!isAdmin());
+      await loadSegments();
+    });
+
+    function authErrorMessage(error) {
+      const code=error && error.code;
+      if(code==="auth/invalid-credential" || code==="auth/wrong-password" || code==="auth/user-not-found") return "Correo o contraseña incorrectos.";
+      if(code==="auth/too-many-requests") return "Demasiados intentos. Espera un momento y vuelve a probar.";
+      if(code==="auth/network-request-failed") return "No se pudo conectar. Comprueba tu conexión a Internet.";
+      return error.message || "No se pudo iniciar sesión.";
+    }
+    function firestoreErrorMessage(error) {
+      console.error(error);
+      if(error && error.code==="permission-denied") return "Firebase bloqueó esta operación por las reglas de seguridad. Revisa que el usuario tenga permiso para este segmento y que las reglas coincidan con la estructura de datos.";
+      if(error && error.code==="unavailable") return "Firebase no está disponible en este momento. Comprueba tu conexión e inténtalo otra vez.";
+      return error.message || "Ocurrió un error al comunicarse con Firebase.";
+    }
+
+    async function loadSegments() {
+      $("segmentGrid").innerHTML='<div class="empty"><div class="spinner"></div><p>Cargando segmentos…</p></div>';
+      try {
+        let query=db.collection("segments");
+        if(!isAdmin()) query=query.where("allowedUids","array-contains",currentUser.uid);
+        const snap=await query.get();
+        segments=snap.docs.map(doc=>({id:doc.id,...doc.data()}));
+        segments.sort((a,b)=>(a.name||"").localeCompare(b.name||"","es"));
+        await renderSegments();
+      } catch(error) { $("segmentGrid").innerHTML=`<div class="notice error">${safe(firestoreErrorMessage(error))}</div>`; }
+    }
+    async function getEffectiveBudget(segmentId, monthKey) {
+      const snap=await segmentRef(segmentId).collection("budgets").get();
+      const docs=snap.docs.map(doc=>({id:doc.id,...doc.data()})).filter(x=>x.monthKey && x.monthKey<=monthKey).sort((a,b)=>a.monthKey.localeCompare(b.monthKey));
+      return docs.length?docs[docs.length-1]:null;
+    }
+    async function getMonthExpenses(segmentId, monthKey) {
+      const snap=await segmentRef(segmentId).collection("expenses").where("monthKey","==",monthKey).get();
+      return snap.docs.map(doc=>({id:doc.id,...doc.data()})).sort((a,b)=>dateFromFirestore(b.date)-dateFromFirestore(a.date));
+    }
+    async function renderSegments() {
+      $("homeMonth").value=selectedMonth;
+      const visible=segments.filter(s=>currentView==="archived"?s.archived===true:(s.archived!==true && s.active!==false));
+      if(!visible.length){ $("segmentGrid").innerHTML=`<div class="empty" style="grid-column:1/-1">${currentView==="archived"?"No hay segmentos archivados.":"Todavía no hay segmentos disponibles."}</div>`; $("homeSummary").style.display="none"; return; }
+      $("homeSummary").style.display="block";
+      $("segmentGrid").innerHTML=visible.map(s=>`<button class="segment-card" data-segment="${safe(s.id)}"><div class="segment-top"><div class="segment-icon">${segmentEmoji(s.name)}</div>${s.archived?'<span class="badge">Archivado</span>':'<span class="badge">Disponible</span>'}</div><h3>${safe(s.name)}</h3><div class="segment-meta"><span>Presupuesto: <b data-budget="${safe(s.id)}">…</b></span><span data-count="${safe(s.id)}">…</span></div><div class="segment-total" data-total="${safe(s.id)}">—</div><div class="segment-meta"><span>Gastado en ${safe(monthName(selectedMonth))}</span><span data-remaining="${safe(s.id)}"></span></div><div class="progress"><span data-progress="${safe(s.id)}" style="width:0%"></span></div></button>`).join("");
+      $("segmentGrid").querySelectorAll("[data-segment]").forEach(button=>button.addEventListener("click",()=>openSegment(button.dataset.segment)));
+      let summaryTotal=0, summaryCount=0;
+      await Promise.all(visible.map(async s=>{
+        try{
+          const [budget,expenses]=await Promise.all([getEffectiveBudget(s.id,selectedMonth),getMonthExpenses(s.id,selectedMonth)]);
+          const total=expenses.reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+          summaryTotal+=total; summaryCount+=expenses.length;
+          const budgetAmount=budget?Number(budget.amount):null;
+          const budgetEl=document.querySelector(`[data-budget="${CSS.escape(s.id)}"]`);
+          const totalEl=document.querySelector(`[data-total="${CSS.escape(s.id)}"]`);
+          const countEl=document.querySelector(`[data-count="${CSS.escape(s.id)}"]`);
+          const remainingEl=document.querySelector(`[data-remaining="${CSS.escape(s.id)}"]`);
+          const progressEl=document.querySelector(`[data-progress="${CSS.escape(s.id)}"]`);
+          if(budgetEl)budgetEl.textContent=budgetAmount===null?"Pendiente":money(budgetAmount);
+          if(totalEl)totalEl.textContent=money(total);
+          if(countEl)countEl.textContent=`${expenses.length} ${expenses.length===1?"gasto":"gastos"}`;
+          if(remainingEl)remainingEl.textContent=budgetAmount===null?"":(budgetAmount-total>=0?`Quedan ${money(budgetAmount-total)}`:`Excedido ${money(total-budgetAmount)}`);
+          if(progressEl)progressEl.style.width=budgetAmount>0?`${Math.min(total/budgetAmount*100,100)}%`:"0%";
+        }catch(error){console.warn("No se pudo calcular el resumen del segmento",s.id,error);}
+      }));
+      $("homeSummaryTotal").textContent=money(summaryTotal);
+      $("homeSummaryCount").textContent=String(summaryCount);
+    }
+    function segmentEmoji(name){const n=(name||"").toLowerCase();if(n.includes("víver")||n.includes("viver"))return "🛒";if(n.includes("beba")||n.includes("bebé"))return "🧸";if(n.includes("general"))return "🏠";return "📁";}
+
+    async function openSegment(id) {
+      currentSegment=segments.find(s=>s.id===id);
+      if(!currentSegment){showToast("No se encontró el segmento.");return;}
+      $("homeView").classList.add("hidden");$("detailView").classList.remove("hidden");
+      $("detailName").textContent=currentSegment.name;
+      $("detailEyebrow").textContent=currentSegment.archived?"Historial archivado":"Segmento de gastos";
+      const accessNames=(currentSegment.allowedUids||[]).map(uid=>USERS[uid]?.name).filter(Boolean);
+      $("detailAccess").textContent=isAdmin()?`Acceso: ${accessNames.join(", ")||"Solo administrador"}`:"Puedes consultar y registrar gastos en este segmento.";
+      $("detailMonth").value=selectedMonth;
+      $("detailAdminActions").classList.toggle("hidden",!isAdmin());
+      $("detailAdminBox").classList.toggle("hidden",!isAdmin());
+      $("archiveSegmentBtn").textContent=currentSegment.archived?"Restaurar segmento":"Archivar segmento";
+      $("archiveSegmentBtn").classList.toggle("btn-danger",!currentSegment.archived);
+      $("archivedNotice").classList.toggle("hidden",!currentSegment.archived);
+      $("addExpenseBtn").classList.toggle("hidden",!!currentSegment.archived);
+      await loadSegmentDetail();
+    }
+    async function loadSegmentDetail() {
+      if(!currentSegment)return;
+      $("expenseList").innerHTML='<div class="empty"><div class="spinner"></div><p>Cargando gastos…</p></div>';
+      try {
+        const [budget,expenses,allExpenseSnap,budgetSnap]=await Promise.all([
+          getEffectiveBudget(currentSegment.id,selectedMonth),
+          getMonthExpenses(currentSegment.id,selectedMonth),
+          segmentRef(currentSegment.id).collection("expenses").get(),
+          segmentRef(currentSegment.id).collection("budgets").get()
+        ]);
+        currentBudget=budget;currentExpenses=expenses;
+        const historyMonths=new Set([selectedMonth]);
+        allExpenseSnap.docs.forEach(doc=>{const m=doc.data().monthKey;if(m)historyMonths.add(m);});
+        budgetSnap.docs.forEach(doc=>{const m=doc.data().monthKey;if(m)historyMonths.add(m);});
+        renderMonthHistory([...historyMonths].sort((a,b)=>b.localeCompare(a)));
+        const total=expenses.reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+        const budgetAmount=budget?Number(budget.amount):null;
+        $("spentTotal").textContent=money(total);
+        $("budgetTotal").textContent=budgetAmount===null?"Sin presupuesto":money(budgetAmount);
+        $("balanceTotal").textContent=budgetAmount===null?"—":money(budgetAmount-total);
+        $("balanceTotal").classList.toggle("negative",budgetAmount!==null && total>budgetAmount);
+        const warning=$("budgetWarning");
+        if(budgetAmount!==null && total>budgetAmount){warning.textContent=`Has superado el presupuesto de ${money(budgetAmount)} por ${money(total-budgetAmount)}. Puedes seguir registrando gastos.`;warning.classList.remove("hidden");}
+        else if(budgetAmount!==null && total>=budgetAmount*0.8){warning.textContent=`Atención: ya utilizaste ${Math.round(total/budgetAmount*100)}% del presupuesto. Puedes seguir registrando gastos.`;warning.classList.remove("hidden");}
+        else warning.classList.add("hidden");
+        $("expenseList").innerHTML=expenses.length?expenses.map(expenseHtml).join(""):`<div class="empty">No hay gastos registrados en ${safe(monthName(selectedMonth))}.<br>Puedes anotar un gasto con una fecha de ese mes.</div>`;
+        $("expenseList").querySelectorAll("[data-edit-expense]").forEach(b=>b.addEventListener("click",()=>openExpenseModal(b.dataset.editExpense)));
+        $("expenseList").querySelectorAll("[data-delete-expense]").forEach(b=>b.addEventListener("click",()=>deleteExpense(b.dataset.deleteExpense)));
+        $("budgetChangeText").textContent=`El presupuesto nuevo empezará a aplicarse desde ${monthName(nextMonthKey(localMonthKey(new Date())))}. Los importes de meses anteriores se conservan.`;
+      } catch(error) { $("expenseList").innerHTML=`<div class="notice error">${safe(firestoreErrorMessage(error))}</div>`; }
+    }
+    function renderMonthHistory(monthKeys) {
+      const box=$("monthHistory");
+      if(!monthKeys.length){box.className="empty";box.textContent="Todavía no hay meses en el historial.";return;}
+      box.className="";
+      const years={};
+      monthKeys.forEach(key=>{const year=key.slice(0,4);(years[year]||(years[year]=[])).push(key);});
+      box.innerHTML=Object.keys(years).sort((a,b)=>b.localeCompare(a)).map(year=>`<div class="history-year"><div class="history-year-title">${safe(year)}</div><div class="history-months">${years[year].sort((a,b)=>b.localeCompare(a)).map(key=>`<button class="history-month ${key===selectedMonth?"selected":""}" data-history-month="${safe(key)}">${safe(new Intl.DateTimeFormat("es-BO",{month:"long"}).format(new Date(Number(key.slice(0,4)),Number(key.slice(5,7))-1,1)))}</button>`).join("")}</div></div>`).join("");
+      box.querySelectorAll("[data-history-month]").forEach(button=>button.addEventListener("click",async()=>{selectedMonth=button.dataset.historyMonth;$("detailMonth").value=selectedMonth;$("homeMonth").value=selectedMonth;await loadSegmentDetail();}));
+    }
+    function expenseHtml(expense) {
+      const canEdit=isAdmin() || expense.createdBy===currentUser.uid;
+      const isGrover=expense.createdBy===GROVER_UID;
+      const creator=isGrover?'<span> · Registrado por Grover</span>':'';
+      const note=expense.note?`<br><span>${safe(expense.note)}</span>`:"";
+      const controls=`<div class="expense-controls">${canEdit?`<button class="btn btn-light btn-small" data-edit-expense="${safe(expense.id)}">Editar</button>`:""}${isAdmin()?`<button class="btn btn-danger btn-small" data-delete-expense="${safe(expense.id)}">Eliminar</button>`:""}</div>`;
+      return `<article class="expense"><div><h4>${safe(expense.description)}</h4><p>${safe(formatDate(expense.date))}${creator}${note}</p></div><div class="expense-side"><div class="expense-amount">${money(expense.amount)}</div>${controls}</div></article>`;
+    }
+
+    function openExpenseModal(expenseId=null) {
+      editingExpenseId=expenseId;
+      const expense=expenseId?currentExpenses.find(x=>x.id===expenseId):null;
+      if(expense && !isAdmin() && expense.createdBy!==currentUser.uid){showToast("Solo puedes editar tus propios gastos.");return;}
+      const today=dateInputValue(new Date());
+      const defaultDate=expense?dateInputValue(dateFromFirestore(expense.date)):(selectedMonth===localMonthKey(new Date())?today:`${selectedMonth}-01`);
+      $("modalContent").innerHTML=`<h3>${expense?"Editar gasto":"Registrar gasto"}</h3><p class="subtle">${safe(currentSegment.name)} · La fecha determina el mes del historial.</p><form id="expenseForm"><div class="field"><label for="expenseDescription">Nombre del gasto</label><input id="expenseDescription" maxlength="100" required value="${expense?safe(expense.description):""}" placeholder="Ej. Arroz" /></div><div class="field"><label for="expenseAmount">Importe (Bs)</label><input id="expenseAmount" type="number" min="0.01" step="0.01" required value="${expense?safe(expense.amount):""}" placeholder="0,00" /></div><div class="field"><label for="expenseDate">Fecha del gasto</label><input id="expenseDate" type="date" required value="${defaultDate}" /></div><div class="field"><label for="expenseNote">Observación (opcional)</label><textarea id="expenseNote" maxlength="500" placeholder="Detalle adicional">${expense?safe(expense.note||""):""}</textarea></div><div id="expenseFormError" class="notice error hidden"></div><div class="modal-actions"><button type="button" class="btn btn-light" data-close-modal>Cancelar</button><button type="submit" class="btn btn-primary">${expense?"Guardar cambios":"Guardar gasto"}</button></div></form>`;
+      showModal();
+      $("expenseForm").addEventListener("submit",saveExpense);
+      $("modalContent").querySelector("[data-close-modal]").addEventListener("click",closeModal);
+    }
+    async function saveExpense(event) {
+      event.preventDefault();
+      const description=$("expenseDescription").value.trim();
+      const amount=Number($("expenseAmount").value);
+      const dateValue=$("expenseDate").value;
+      const note=$("expenseNote").value.trim();
+      const errorBox=$("expenseFormError");
+      if(!description || !dateValue || !Number.isFinite(amount) || amount<=0){errorBox.textContent="Completa el nombre, una fecha válida y un importe mayor que cero.";errorBox.classList.remove("hidden");return;}
+      const date=parseDateInput(dateValue);
+      const monthKey=localMonthKey(date);
+      const data={description,amount,date:firebase.firestore.Timestamp.fromDate(date),monthKey,note,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+      try {
+        const button=event.submitter;button.disabled=true;button.textContent="Guardando…";
+        if(editingExpenseId){
+          const existing=currentExpenses.find(x=>x.id===editingExpenseId);
+          await segmentRef(currentSegment.id).collection("expenses").doc(editingExpenseId).update(data);
+        } else {
+          data.createdBy=currentUser.uid;
+          data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+          await segmentRef(currentSegment.id).collection("expenses").add(data);
+        }
+        selectedMonth=monthKey;$("homeMonth").value=monthKey;$("detailMonth").value=monthKey;
+        closeModal();await loadSegmentDetail();showToast(editingExpenseId?"Gasto actualizado.":"Gasto registrado.");
+      } catch(error) { errorBox.textContent=firestoreErrorMessage(error);errorBox.classList.remove("hidden");event.submitter.disabled=false;event.submitter.textContent=editingExpenseId?"Guardar cambios":"Guardar gasto"; }
+    }
+    async function deleteExpense(id) {
+      if(!isAdmin())return;
+      const expense=currentExpenses.find(x=>x.id===id);
+      if(!expense)return;
+      if(!confirm(`¿Estás seguro de eliminar “${expense.description}” por ${money(expense.amount)}? Esta acción no se puede deshacer.`))return;
+      try{await segmentRef(currentSegment.id).collection("expenses").doc(id).delete();await loadSegmentDetail();showToast("Gasto eliminado.");}
+      catch(error){showToast(firestoreErrorMessage(error));}
+    }
+
+    function openSegmentModal(segment=null) {
+      if(!isAdmin())return;
+      editingSegmentId=segment?segment.id:null;
+      const allowed=segment?.allowedUids||[ADMIN_UID];
+      $("modalContent").innerHTML=`<h3>${segment?"Editar segmento":"Crear segmento"}</h3><p class="subtle">Wilmer siempre tendrá acceso. Selecciona qué usuarios podrán consultar y registrar gastos.</p><form id="segmentForm"><div class="field"><label for="segmentName">Nombre del segmento</label><input id="segmentName" maxlength="50" required value="${segment?safe(segment.name):""}" placeholder="Ej. Transporte" /></div><p class="section-label">Personas con acceso</p><div class="checks"><label class="check-line"><input type="checkbox" checked disabled /> Wilmer (administrador)</label><label class="check-line"><input type="checkbox" id="allowZaida" ${allowed.includes("9zB2XIEYdMawUMuVu7UMSnwG2IG3")?"checked":""}/> Zaida</label><label class="check-line"><input type="checkbox" id="allowGrover" ${allowed.includes(GROVER_UID)?"checked":""}/> Grover</label></div><div id="segmentFormError" class="notice error hidden" style="margin-top:12px"></div><div class="modal-actions"><button type="button" class="btn btn-light" data-close-modal>Cancelar</button><button type="submit" class="btn btn-primary">Guardar segmento</button></div></form>`;
+      showModal();
+      $("segmentForm").addEventListener("submit",saveSegment);
+      $("modalContent").querySelector("[data-close-modal]").addEventListener("click",closeModal);
+    }
+    async function saveSegment(event) {
+      event.preventDefault();
+      const name=$("segmentName").value.trim();
+      if(!name)return;
+      const allowedUids=[ADMIN_UID];if($("allowZaida").checked)allowedUids.push("9zB2XIEYdMawUMuVu7UMSnwG2IG3");if($("allowGrover").checked)allowedUids.push(GROVER_UID);
+      const data={name,allowedUids,active:true,archived:false};
+      try{
+        event.submitter.disabled=true;event.submitter.textContent="Guardando…";
+        if(editingSegmentId)await segmentRef(editingSegmentId).update(data);
+        else {const id=slugify(name);await segmentRef(id).set(data);}
+        closeModal();await loadSegments();if(currentSegment&&editingSegmentId===currentSegment.id){currentSegment=segments.find(s=>s.id===editingSegmentId);await openSegment(editingSegmentId);}showToast("Segmento guardado.");
+      }catch(error){const box=$("segmentFormError");box.textContent=firestoreErrorMessage(error);box.classList.remove("hidden");event.submitter.disabled=false;event.submitter.textContent="Guardar segmento";}
+    }
+    function slugify(text){const base=text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"")||"segmento";return `${base}_${Date.now().toString().slice(-6)}`;}
+    async function toggleArchiveSegment(){
+      if(!isAdmin()||!currentSegment)return;
+      const restoring=!!currentSegment.archived;
+      const msg=restoring?`¿Quieres restaurar “${currentSegment.name}”?`:`¿Quieres archivar “${currentSegment.name}”? Sus gastos e historial se conservarán.`;
+      if(!confirm(msg))return;
+      try{await segmentRef(currentSegment.id).update({archived:!restoring,active:restoring});await loadSegments();currentSegment=segments.find(s=>s.id===currentSegment.id);await openSegment(currentSegment.id);showToast(restoring?"Segmento restaurado.":"Segmento archivado.");}
+      catch(error){showToast(firestoreErrorMessage(error));}
+    }
+    async function changeBudget(){
+      if(!isAdmin()||!currentSegment)return;
+      const startMonth=nextMonthKey(localMonthKey(new Date()));
+      const existing=await segmentRef(currentSegment.id).collection("budgets").doc(startMonth).get();
+      const currentValue=existing.exists?existing.data().amount:"";
+      $("modalContent").innerHTML=`<h3>Cambiar presupuesto</h3><p class="subtle">El nuevo monto se aplicará desde <b>${safe(monthName(startMonth))}</b>. Los meses anteriores conservarán su presupuesto.</p><form id="budgetForm"><div class="field"><label for="newBudget">Nuevo presupuesto mensual (Bs)</label><input id="newBudget" type="number" min="0" step="0.01" required value="${safe(currentValue)}" placeholder="0" /></div><div id="budgetFormError" class="notice error hidden"></div><div class="modal-actions"><button type="button" class="btn btn-light" data-close-modal>Cancelar</button><button type="submit" class="btn btn-primary">Guardar presupuesto</button></div></form>`;
+      showModal();$("modalContent").querySelector("[data-close-modal]").addEventListener("click",closeModal);
+      $("budgetForm").addEventListener("submit",async e=>{
+        e.preventDefault();const amount=Number($("newBudget").value);if(!Number.isFinite(amount)||amount<0)return;
+        try{e.submitter.disabled=true;e.submitter.textContent="Guardando…";await segmentRef(currentSegment.id).collection("budgets").doc(startMonth).set({amount,monthKey:startMonth,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});closeModal();await loadSegmentDetail();showToast(`Presupuesto actualizado desde ${monthName(startMonth)}.`);}
+        catch(error){const box=$("budgetFormError");box.textContent=firestoreErrorMessage(error);box.classList.remove("hidden");e.submitter.disabled=false;e.submitter.textContent="Guardar presupuesto";}
+      });
+    }
+
+    function openChangePasswordModal(){
+      $("modalContent").innerHTML=`<h3>Cambiar mi contraseña</h3><p class="subtle">Por seguridad, confirma tu contraseña actual.</p><form id="passwordForm"><div class="field"><label for="oldPassword">Contraseña actual</label><input id="oldPassword" type="password" required autocomplete="current-password"/></div><div class="field"><label for="newPassword">Nueva contraseña</label><input id="newPassword" type="password" required minlength="6" autocomplete="new-password"/></div><div id="passwordError" class="notice error hidden"></div><div class="modal-actions"><button type="button" class="btn btn-light" data-close-modal>Cancelar</button><button type="submit" class="btn btn-primary">Actualizar contraseña</button></div></form>`;
+      showModal();$("modalContent").querySelector("[data-close-modal]").addEventListener("click",closeModal);
+      $("passwordForm").addEventListener("submit",async e=>{e.preventDefault();const oldPass=$("oldPassword").value;const newPass=$("newPassword").value;const box=$("passwordError");if(newPass.length<6){box.textContent="La nueva contraseña debe tener al menos 6 caracteres.";box.classList.remove("hidden");return;}try{e.submitter.disabled=true;const credential=firebase.auth.EmailAuthProvider.credential(currentUser.email,oldPass);await currentUser.reauthenticateWithCredential(credential);await currentUser.updatePassword(newPass);closeModal();showToast("Contraseña actualizada.");}catch(error){box.textContent=error.code==="auth/wrong-password"?"La contraseña actual no es correcta.":(error.message||"No se pudo cambiar la contraseña.");box.classList.remove("hidden");e.submitter.disabled=false;}});
+    }
+
+    async function exportExcel(){
+      if(!currentSegment)return;
+      const rows=currentExpenses.map(x=>({Fecha:formatDate(x.date),Gasto:x.description,Importe_Bs:Number(x.amount),Observacion:x.note||"",Registrado_por:x.createdBy===GROVER_UID?"Grover":""}));
+      rows.push({Fecha:"",Gasto:"TOTAL DEL MES",Importe_Bs:currentExpenses.reduce((s,x)=>s+Number(x.amount||0),0),Observacion:"",Registrado_por:""});
+      if(window.XLSX){const ws=XLSX.utils.json_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Gastos");XLSX.writeFile(wb,`${slugify(currentSegment.name)}_${selectedMonth}.xlsx`);}
+      else {const csv=[Object.keys(rows[0]||{}).join(";"),...rows.map(r=>Object.values(r).map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";"))].join("\n");downloadBlob("\ufeff"+csv,`${slugify(currentSegment.name)}_${selectedMonth}.csv`,"text/csv;charset=utf-8;");}
+    }
+    function exportPdf(){
+      if(!currentSegment)return;
+      if(!window.jspdf||!window.jspdf.jsPDF){showToast("No se pudo cargar el módulo PDF. Comprueba tu conexión a Internet.");return;}
+      const doc=new window.jspdf.jsPDF();doc.setFontSize(16);doc.text("Control de Gastos Familiar",14,17);doc.setFontSize(11);doc.text(`${currentSegment.name} · ${monthName(selectedMonth)}`,14,25);
+      const rows=currentExpenses.map(x=>[formatDate(x.date),x.description,money(x.amount),x.note||"",x.createdBy===GROVER_UID?"Grover":""]);
+      doc.autoTable({startY:32,head:[["Fecha","Gasto","Importe","Observación","Registrado por"]],body:rows,styles:{fontSize:8},headStyles:{fillColor:[23,63,53]}});
+      const total=currentExpenses.reduce((s,x)=>s+Number(x.amount||0),0);const y=(doc.lastAutoTable?.finalY||40)+10;doc.setFontSize(11);doc.text(`Total gastado: ${money(total)}`,14,y);doc.text(`Presupuesto: ${currentBudget?money(currentBudget.amount):"Sin presupuesto"}`,14,y+7);doc.save(`${slugify(currentSegment.name)}_${selectedMonth}.pdf`);
+    }
+    function downloadBlob(content,name,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+    function showModal(){ $("modalBackdrop").classList.remove("hidden"); }
+    function closeModal(){ $("modalBackdrop").classList.add("hidden");$("modalContent").innerHTML=""; }
+    $("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal();});
+  </script>
+</body>
+</html>
